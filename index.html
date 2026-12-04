@@ -51,6 +51,8 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#FFF8D
 .newbox{background:#FFFEF5;border:3px solid #0A3D1A;border-radius:14px;padding:16px;display:none;margin-top:12px}
 .newbox input,.newbox textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #FFC107;border-radius:8px;font-size:15px;background:#fff}
 .newbox .filelabel{display:block;background:#FFF8D6;padding:14px;border-radius:8px;text-align:center;cursor:pointer;font-weight:700;margin:7px 0;border:1px dashed #0A3D1A;font-size:16px}
+.photo-clear{display:none;background:#6D4C00;color:#fff;border:0;border-radius:7px;padding:7px 12px;margin:7px 0;cursor:pointer;font-weight:700}
+.photo-hint{font-size:12px;color:#6D4C00;margin:4px 0 8px}
 .newbox button.postbtn{background:#E31E24;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:800;width:100%;cursor:pointer;margin-top:8px}
 #previewImg{width:100%;max-height:250px;object-fit:cover;border-radius:8px;display:none;margin-top:8px}
 .category-list{display:flex;flex-direction:column;gap:12px;margin:6px 0 20px}
@@ -105,8 +107,11 @@ footer .footer-designed{display:block;margin-top:7px;color:#FFD700;font-size:14p
 <input id="pName" maxlength="60" placeholder="ನಿಮ್ಮ ಹೆಸರು">
 <input id="pTitle" maxlength="120" placeholder="ಬರಹದ ಶೀರ್ಷಿಕೆ">
 <textarea id="pText" rows="4" maxlength="12000" placeholder="ನಿಮ್ಮ ಬರಹವನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..."></textarea>
-<label class="filelabel">📷 ಫೋಟೋ ಅಪ್ಲೋಡ್ (ಶೀಘ್ರದಲ್ಲೇ) <input type="file" id="pFile" accept="image/*" style="display:none" disabled></label>
-<button class="postbtn" onclick="addPost()">ಪೋಸ್ಟ್ ಮಾಡಿ ✅</button>
+<label class="filelabel">📷 ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ <input type="file" id="pFile" accept="image/*" style="display:none" onchange="previewPhoto(this)"></label>
+<div class="photo-hint">ಫೋಟೋ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಚಿಕ್ಕದಾಗಿ ಮಾಡಿ Firestoreನಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ</div>
+<img id="previewImg" alt="ಆಯ್ಕೆ ಮಾಡಿದ ಫೋಟೋ">
+<button type="button" class="photo-clear" id="clearPhotoBtn" onclick="clearSelectedPhoto()">✖ ಫೋಟೋ ತೆಗೆದುಹಾಕಿ</button>
+<button class="postbtn" id="postBtn" onclick="addPost()">ಪೋಸ್ಟ್ ಮಾಡಿ ✅</button>
 </div><div id="categoryPosts"></div>
 </div>
 <footer><span class="footer-title">✦ ಅಕ್ಷರ ಚಪ್ಪರ ✦</span><span class="footer-copy">© 2026 ಅಕ್ಷರ ಚಪ್ಪರ</span><span class="footer-designed">Designed By : ಚಿನ್ವತ</span></footer>
@@ -136,6 +141,8 @@ let currentUser = null;
 let isAdmin = false;
 let currentCategory = "";
 let posts = [];
+let selectedImageData = "";
+let isPosting = false;
 let unsubscribePosts = null;
 let authReadyResolve;
 const authReady = new Promise(resolve => authReadyResolve = resolve);
@@ -237,6 +244,7 @@ function renderPostList(targetId,list,emptyText){
   target.innerHTML=list.map(p=>`<div class="post" id="post-${p.id}">
     <h3>${escapeHTML(p.title||"ಅಕ್ಷರ ಚಪ್ಪರ")}</h3>
     <div style="font-size:13px;color:#666;margin-bottom:8px">✍️ ${escapeHTML(p.name||"ಅತಿಥಿ")}</div>
+    ${typeof p.imageData === "string" && p.imageData.length <= 650000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.imageData) ? `<img class="post-img" src="${p.imageData}" alt="ಬರಹದ ಫೋಟೋ" loading="lazy">` : ""}
     <p>${escapeHTML(p.text||"")}</p>
     <div class="audio-box">🔊 <span style="flex:1;font-size:13px">ಆಡಿಯೋ ಕೇಳಿ</span><button onclick="speakById('${p.id}')">▶️ Play</button><button onclick="stopSpeech()">⏹️ Stop</button></div>
     <div class="actions">
@@ -269,7 +277,76 @@ function render(){
 }
 window.focusComment = id=>document.getElementById("cmt-"+id)?.focus();
 
+function loadImageFile(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error("ಫೋಟೋ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error("ಈ ಫೋಟೋವನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."));
+      img.onload=()=>resolve(img);
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function compressImageForFirestore(file){
+  const img=await loadImageFile(file);
+  let maxSide=1200;
+  let quality=0.78;
+  for(let attempt=0;attempt<9;attempt++){
+    const scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+    const ctx=canvas.getContext("2d");
+    if(!ctx)throw new Error("ಫೋಟೋ ಸಂಸ್ಕರಣೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.");
+    ctx.fillStyle="#ffffff";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    const data=canvas.toDataURL("image/jpeg",quality);
+    // Keep a safe margin below the Firestore document-size ceiling.
+    if(data.length<=450000)return data;
+    if(quality>0.48)quality-=0.10;
+    else maxSide=Math.round(maxSide*0.82);
+  }
+  throw new Error("ಈ ಫೋಟೋವನ್ನು ಇನ್ನೂ ಚಿಕ್ಕದಾಗಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಬೇರೆ ಚಿಕ್ಕ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ.");
+}
+window.previewPhoto = async function(input){
+  const file=input.files && input.files[0];
+  if(!file)return;
+  if(!file.type || !file.type.startsWith("image/")){
+    alert("ದಯವಿಟ್ಟು ಚಿತ್ರ ಫೈಲ್ ಮಾತ್ರ ಆಯ್ಕೆಮಾಡಿ.");input.value="";return;
+  }
+  if(file.size>10*1024*1024){
+    alert("10 MB ಗಿಂತ ಕಡಿಮೆ ಗಾತ್ರದ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ.");input.value="";return;
+  }
+  selectedImageData="";
+  const preview=document.getElementById("previewImg");
+  preview.style.display="none";
+  document.getElementById("clearPhotoBtn").style.display="none";
+  setStatus("ಫೋಟೋ ಚಿಕ್ಕದಾಗಿಸಲಾಗುತ್ತಿದೆ...");
+  try{
+    selectedImageData=await compressImageForFirestore(file);
+    preview.src=selectedImageData;
+    preview.style.display="block";
+    document.getElementById("clearPhotoBtn").style.display="inline-block";
+    setStatus("✅ ಫೋಟೋ ಸಿದ್ಧವಾಗಿದೆ. ಈಗ ಪೋಸ್ಟ್ ಮಾಡಬಹುದು.");
+  }catch(e){
+    console.error(e);input.value="";selectedImageData="";
+    alert(e.message||"ಫೋಟೋ ಸಿದ್ಧಪಡಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.");
+    setStatus("ಅಕ್ಷರ ಚಪ್ಪರ ಸಂಪರ್ಕವಾಗಿದೆ");
+  }
+};
+window.clearSelectedPhoto = function(){
+  selectedImageData="";
+  document.getElementById("pFile").value="";
+  const preview=document.getElementById("previewImg");
+  preview.removeAttribute("src");preview.style.display="none";
+  document.getElementById("clearPhotoBtn").style.display="none";
+};
 window.addPost = async function(){
+  if(isPosting)return;
   await authReady;
   if(!currentUser)return alert("ಸಂಪರ್ಕವಾಗಿಲ್ಲ. ಪುಟವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.");
   if(!currentCategory)return alert("ಮೊದಲು ಒಂದು ವಿಭಾಗ ಆಯ್ಕೆಮಾಡಿ");
@@ -278,14 +355,23 @@ window.addPost = async function(){
   const text=document.getElementById("pText").value.trim();
   if(!text)return alert("ದಯವಿಟ್ಟು ಬರಹವನ್ನು ನಮೂದಿಸಿ.");
   if(text.length>12000)return alert("ಬರಹ 12,000 ಅಕ್ಷರಗಳಿಗಿಂತ ಚಿಕ್ಕದಾಗಿರಲಿ.");
+  isPosting=true;
+  const postBtn=document.getElementById("postBtn");
+  postBtn.disabled=true;postBtn.textContent="ಪೋಸ್ಟ್ ಆಗುತ್ತಿದೆ...";
   try{
-    await addDoc(postsCol,{category:currentCategory,title,name,text,date:new Date().toLocaleDateString("kn-IN"),createdAt:serverTimestamp(),authorUid:currentUser.uid});
+    await addDoc(postsCol,{category:currentCategory,title,name,text,imageData:selectedImageData||"",date:new Date().toLocaleDateString("kn-IN"),createdAt:serverTimestamp(),authorUid:currentUser.uid});
     document.getElementById("pName").value="";
     document.getElementById("pTitle").value="";
     document.getElementById("pText").value="";
+    window.clearSelectedPhoto();
     document.getElementById("newbox").style.display="none";
     alert("ಪೋಸ್ಟ್ ಯಶಸ್ವಿಯಾಗಿ ಪ್ರಕಟವಾಗಿದೆ ✅");
-  }catch(e){console.error(e);alert("ಪೋಸ್ಟ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: "+e.message);}
+  }catch(e){
+    console.error(e);
+    alert("ಪೋಸ್ಟ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: "+e.message+"\nಫೋಟೋ ಇದ್ದರೆ ಅದನ್ನು ತೆಗೆದುಹಾಕಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
+  }finally{
+    isPosting=false;postBtn.disabled=false;postBtn.textContent="ಪೋಸ್ಟ್ ಮಾಡಿ ✅";
+  }
 };
 
 window.toggleLike = async function(postId){
