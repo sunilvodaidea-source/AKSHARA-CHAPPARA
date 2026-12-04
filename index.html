@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ಅಕ್ಷರ ಚಪ್ಪರ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans Kannada',sans-serif}
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;background:linear-gradient(180deg,#FFF8D6 0%,#FFEFC2 30%,#FFF3D6 60%,#FFE8B0 100%);color:#222}
+.kannada-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.kannada-bg span{position:absolute;color:rgba(10,61,26,0.08);font-weight:800;animation:float 8s ease-in-out infinite}
+.kannada-bg span:nth-child(1){left:5%;top:15%;font-size:90px}
+.kannada-bg span:nth-child(2){left:85%;top:10%;font-size:70px;animation-delay:1s;color:rgba(227,30,36,0.08)}
+.kannada-bg span:nth-child(3){left:10%;top:65%;font-size:80px;animation-delay:2s}
+.kannada-bg span:nth-child(4){left:80%;top:60%;font-size:100px;animation-delay:0.5s;color:rgba(227,30,36,0.07)}
+.kannada-bg span:nth-child(5){left:45%;top:20%;font-size:60px;animation-delay:1.5s}
+.kannada-bg span:nth-child(6){left:50%;top:75%;font-size:75px;animation-delay:2.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+.fixed-top{flex-shrink:0;position:relative;z-index:10;background:linear-gradient(90deg,#0A3D1A,#0E5A26);color:#fff;box-shadow:0 4px 15px rgba(0,0,0,0.2);border-bottom:4px solid #FFC107}
+.key-btn{position:absolute;top:10px;right:10px;z-index:20;background:#FFD700;color:#0A3D1A;border:2px solid #fff;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:800;font-size:14px}
+.key-btn.admin-on{background:#E31E24;color:#fff}
+.top{
+max-width:900px;
+margin:auto;
+padding:14px 20px 10px;
+display:flex;
+align-items:center;
+justify-content:flex-start;
+}
+.top h1{font-size:26px;font-weight:800;color:#FFD700}
+.site-logo{width:clamp(68px,12vw,100px);height:clamp(68px,12vw,100px);object-fit:contain;background:#fff;border:3px solid #FFC107;border-radius:12px;padding:4px;margin-right:15px;flex-shrink:0}
+.top .right{text-align:center}
+.top .right p{font-size:14px;margin-bottom:4px;color:#FFD700;font-weight:700}
+.top .right img{width:150px;height:85px;object-fit:contain;background:#fff;border:3px solid #FFC107;border-radius:10px;padding:4px}
+.editor{max-width:900px;margin:auto;padding:2px 20px 10px;display:flex;gap:20px}
+.editor .left b{font-size:14px;display:block;color:#FFE082}
+.editor .left span{font-size:13px;color:#fff}
+.editor .left a{font-size:11px;color:#FFD700;text-decoration:none;display:block;margin-top:4px;font-weight:700}
+.editor .left img{width:65px;height:65px;object-fit:contain;border-radius:50%;margin-top:8px;border:3px solid #FFC107;background:#fff}
+.scroll-area{flex:1;overflow-y:auto;padding:0 12px 15px;scroll-behavior:smooth;position:relative;z-index:1}
+.wrap{max-width:650px;margin:auto;padding:12px 5px 20px}
+.empty{text-align:center;padding:60px 20px;color:#6D4C00}
+.empty b{font-size:22px;color:#0A3D1A;display:block;margin-bottom:8px}
+.post{background:#FFFEF5;border:2px solid #FFC107;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.post h3{font-size:19px;color:#0A3D1A;margin-bottom:10px;border-left:4px solid #E31E24;padding-left:8px}
+.post img.post-img{width:100%;max-height:350px;object-fit:cover;border-radius:10px;margin:10px 0;border:2px solid #FFE082}
+.post p{font-size:17px;line-height:1.9;white-space:pre-line}
+.post .date{font-size:12px;color:#888;margin-top:12px}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions button{flex:1;border:1px solid #FFC107;background:#FFF8D6;padding:10px;border-radius:10px;cursor:pointer;font-weight:700;font-size:15px}
+.actions button.liked{background:#FFE0E0;color:#E31E24;border-color:#E31E24}
+.actions button.del{background:#FFF0F0;color:#E31E24}
+.audio-box{background:linear-gradient(90deg,#FFF3CD,#FFE082);padding:9px;border-radius:10px;margin-top:12px;display:flex;gap:8px;align-items:center;border:1px solid #FFC107}
+.audio-box button{background:#0A3D1A;color:#fff;border:0;padding:7px 11px;border-radius:6px;cursor:pointer}
+.comments{margin-top:12px;border-top:1px dashed #FFC107;padding-top:10px}
+.comments input{width:100%;padding:10px;border:1px solid #FFC107;border-radius:8px;margin-top:8px;background:#FFFEF5}
+.cmt{background:#FFF8D6;padding:8px 10px;border-radius:8px;margin-top:8px;font-size:14px;border-left:3px solid #0A3D1A}
+.bottom-bar{flex-shrink:0;position:relative;z-index:10;background:linear-gradient(90deg,#0A3D1A,#E31E24);padding:12px}
+.bottom-bar .inner{max-width:650px;margin:auto}
+.addbtn{background:#FFD700;color:#0A3D1A;width:100%;border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer}
+.newbox{background:#FFFEF5;border:3px solid #0A3D1A;border-radius:14px;padding:16px;display:none;margin-top:12px}
+.newbox input,.newbox textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #FFC107;border-radius:8px;font-size:15px;background:#fff}
+.newbox .filelabel{display:block;background:#FFF8D6;padding:14px;border-radius:8px;text-align:center;cursor:pointer;font-weight:700;margin:7px 0;border:1px dashed #0A3D1A;font-size:16px}
+.newbox button.postbtn{background:#E31E24;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:800;width:100%;cursor:pointer;margin-top:8px}
+#previewImg{width:100%;max-height:250px;object-fit:cover;border-radius:8px;display:none;margin-top:8px}
+
+.category-list{display:flex;flex-direction:column;gap:12px;margin:6px 0 20px}
+.category-card{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:#FFFEF5;border:2px solid #FFC107;border-radius:13px;padding:16px 18px;color:#0A3D1A;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 3px 9px rgba(0,0,0,.07);transition:transform .15s,background .15s}
+.category-card:active{transform:scale(.99);background:#FFF3CD}
+.category-card span:last-child{color:#E31E24;font-size:22px}
+.category-heading{background:#FFFEF5;border:2px solid #FFC107;border-radius:13px;padding:15px;margin-bottom:14px}
+.category-heading h2{color:#0A3D1A;font-size:20px;margin-bottom:8px}
+.backbtn{background:#0A3D1A;color:#fff;border:0;border-radius:8px;padding:9px 13px;font-weight:700;cursor:pointer}
+.home-intro{text-align:center;color:#6D4C00;padding:12px 8px 16px;font-weight:700}
+#categoryView{display:none}
+
+footer{text-align:center;padding:15px;color:#6D4C00;font-size:12px;font-weight:700}
+@media(max-width:600px){.category-card{font-size:15px;padding:14px}.category-heading h2{font-size:18px}.top{padding:10px 12px;gap:10px}.site-logo{width:68px;height:68px;margin-right:4px}.top h1{font-size:20px}.editor{padding:2px 12px 10px;gap:10px}.editor .left b{font-size:12px}.editor .left span{font-size:11px}.editor>div:last-child{font-size:11px!important}}
+</style>
+</head>
+<body>
+<br>
+<div class="kannada-bg"><span>ಅ</span><span>ಆ</span><span>ಕ</span><span>ಖ</span><span>ಇ</span><span>ಗ</span></div>
+<br>
+<div class="fixed-top">
+<button class="key-btn" id="keyBtn" onclick="unlockAdmin()">🔑 Key</button>
+<div class="top">
+    <img src="logo.jpg" class="site-logo" alt="ಅಕ್ಷರ ಚಪ್ಪರ ಲೋಗೋ">
+<br>
+    <div>
+        <h1>✦ ಅಕ್ಷರ ಚಪ್ಪರ ✦</h1>
+        <div style="color:#FFD700;font-size:14px;font-weight:700;">
+            ಕನ್ನಡ • ಸಾಹಿತ್ಯ • ಸಂಸ್ಕೃತಿ
+        </div>
+    </div>
+</div>
+<br>
+<div class="editor"><div class="left"><b>ವೆಬ್ ಪೇಜ್  ಸಂಪಾದಕರು :</b><span>ಮಧುಶ್ರೀ ಎ.ಪಿ.   </span><a href="mailto:aksharachappara21@gmail.com">aksharachappara21@gmail.com</a></div><div style="flex:1;text-align:right;color:#FFD700;font-size:13px;line-height:1.8">ಕನ್ನಡ • ಸಾಹಿತ್ಯ • ಸಂಸ್ಕೃತಿ<br>ಕ್ಷಣ ಕ್ಷಣವೂ ಸಾಹಿತ್ಯ ಸಂಭ್ರಮ</div></div>
+</div>
+<br>
+<div class="scroll-area">
+<div class="wrap">
+<div id="homeView">
+  <div class="home-intro">✦ ಕನ್ನಡ • ಸಾಹಿತ್ಯ • ಸಂಸ್ಕೃತಿ ✦<br>ನಿಮಗೆ ಬೇಕಾದ ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ</div>
+  <div class="category-list">
+    <button class="category-card" onclick="openCategory('ಕನ್ನಡ ಪುಸ್ತಕಗಳು ಗಾಲಿಗಳ ಮೇಲೆ')">ಕನ್ನಡ ಪುಸ್ತಕಗಳು ಗಾಲಿಗಳ ಮೇಲೆ <span>✍️</span></button>
+    <button class="category-card" onclick="openCategory('ಚಿಣ್ಣರ ಚಪ್ಪರ')">ಚಿಣ್ಣರ ಚಪ್ಪರ <span>✍️</span></button>
+    <button class="category-card" onclick="openCategory('ಅಕ್ಷರೋತ್ಸವ')">ಅಕ್ಷರೋತ್ಸವ <span>✍️</span></button>
+    <button class="category-card" onclick="openCategory('ಆವರ್ತನ')">ಆವರ್ತನ <span>✍️</span></button>
+    <button class="category-card" onclick="openCategory('ಅಕ್ಷರ ಚಪ್ಪರ ಮುದ್ರಣ ಮತ್ತು ಪ್ರಕಾಶನ')">ಅಕ್ಷರ ಚಪ್ಪರ ಮುದ್ರಣ ಮತ್ತು ಪ್ರಕಾಶನ <span>✍️</span></button>
+    <button class="category-card" onclick="openCategory('ಕಾಲೇಜಿನಲ್ಲಿ ಕನ್ನಡ')">ಕಾಲೇಜಿನಲ್ಲಿ ಕನ್ನಡ <span>✍️</span></button>
+    <button class="category-card" onclick="openCategory('ಶಾಲೆಯಲ್ಲಿ ಕನ್ನಡ')">ಶಾಲೆಯಲ್ಲಿ ಕನ್ನಡ <span>✍️</span></button>
+  </div>
+  <div id="posts"></div>
+</div>
+<div id="categoryView">
+  <div class="category-heading">
+    <button class="backbtn" onclick="goHome()">← ಹಿಂದಕ್ಕೆ</button>
+    <h2 id="categoryTitle" style="margin-top:12px"></h2>
+    <div style="color:#6D4C00;font-size:13px">ಈ ವಿಭಾಗದಲ್ಲಿ ನಿಮ್ಮ ಬರಹವನ್ನು ಇಲ್ಲಿ ಸೇರಿಸಿ</div>
+  </div>
+  <div class="newbox" id="newbox">
+<h3>➕ ಹೊಸ ಬರಹ ✍️</h3>
+<input id="pName" placeholder="ನಿಮ್ಮ ಹೆಸರು">
+<input id="pTitle" placeholder="ಬರಹದ ಶೀರ್ಷಿಕೆ">
+<textarea id="pText" rows="4" placeholder="ನಿಮ್ಮ ಬರಹವನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..."></textarea>
+<label class="filelabel">📷 ಫೋಟೋ ಅಪ್ಲೋಡ್ <input type="file" id="pFile" accept="image/*" style="display:none" onchange="previewPhoto(this)"></label>
+<img id="previewImg">
+<button class="postbtn" onclick="addPost()">ಪೋಸ್ಟ್ ಮಾಡಿ ✅</button>
+</div>
+  <div id="categoryPosts"></div>
+</div>
+<footer><b style="color:#0A3D1A">Designed by ಚಿನ್ವತ</b><br>© 2026 ಅಕ್ಷರ ಚಪ್ಪರ </footer>
+</div>
+</div>
+<br>
+<div class="bottom-bar" id="bottomBar" style="display:none"><div class="inner"><button class="addbtn" onclick="toggleAdd()">+ ಇಲ್ಲಿ ಬರೆಯಿರಿ ✍️</button></div></div>
+<br>
+<script>
+let ADMIN_KEY="chinvata123";
+let isAdmin=false;
+let tempPhoto="";
+let posts=JSON.parse(localStorage.getItem('akshara_posts_clean')||'[]');
+function save(){localStorage.setItem('akshara_posts_clean',JSON.stringify(posts));}
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang='kn-IN';speechSynthesis.cancel();speechSynthesis.speak(u);}
+function unlockAdmin(){
+  if(isAdmin){alert('ಈಗಾಗಲೇ Admin ಆಗಿದೆ ✅');return;}
+  let k=prompt('Admin Key ಹಾಕಿ :');
+  if(k===ADMIN_KEY){isAdmin=true;let b=document.getElementById('keyBtn');b.innerText='✅ Admin';b.classList.add('admin-on');alert('Admin Login ಆಯ್ತು ✅');}
+  else if(k!==null){alert('ತಪ್ಪು Key ❌');}
+}
+
+let currentCategory='';
+function openCategory(name){
+  currentCategory=name;
+  document.getElementById('homeView').style.display='none';
+  document.getElementById('categoryView').style.display='block';
+  document.getElementById('bottomBar').style.display='block';
+  document.getElementById('categoryTitle').textContent=name;
+  document.getElementById('newbox').style.display='block';
+  document.getElementById('newbox').scrollIntoView({behavior:'smooth',block:'start'});
+  render();
+}
+function goHome(){
+  currentCategory='';
+  document.getElementById('categoryView').style.display='none';
+  document.getElementById('homeView').style.display='block';
+  document.getElementById('bottomBar').style.display='none';
+  document.getElementById('newbox').style.display='none';
+  render();
+}
+function toggleAdd(){
+  let b=document.getElementById('newbox');
+  b.style.display=b.style.display==='block'?'none':'block';
+  if(b.style.display==='block') b.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function previewPhoto(input){
+  if(input.files && input.files[0]){
+    let r=new FileReader();
+    r.onload=function(e){
+      tempPhoto=e.target.result;
+      let im=document.getElementById('previewImg');
+      im.src=tempPhoto; im.style.display='block';
+    };
+    r.readAsDataURL(input.files[0]);
+  }
+}
+function escapeHTML(value){
+  return String(value??'').replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function renderPostList(targetId,list,emptyText){
+  const target=document.getElementById(targetId);
+  if(!list.length){target.innerHTML=`<div class="empty"><b>✍️ ಇನ್ನೂ ಯಾವ ಬರಹ ಇಲ್ಲ</b>${emptyText}</div>`;return;}
+  let h='';
+  list.forEach(({p,i})=>{
+    const safeTitle=escapeHTML(p.title||'ಅಕ್ಷರ ಚಪ್ಪರ');
+    const safeName=escapeHTML(p.name||'ಅತಿಥಿ');
+    const safeText=escapeHTML(p.text||'');
+    const safeImg=p.img?`<img class="post-img" src="${p.img}" alt="ಬರಹದ ಚಿತ್ರ">`:'';
+    const comments=(p.comments||[]).map(c=>`<div class="cmt"><b>${escapeHTML(c.n)}:</b> ${escapeHTML(c.t)}</div>`).join('');
+    h+=`<div class="post"><h3>${safeTitle}</h3><div style="font-size:13px;color:#666;margin-bottom:8px">✍️ ${safeName}</div>${safeImg}<p>${safeText}</p><div class="audio-box">🔊 <span style="flex:1;font-size:13px">ಆಡಿಯೋ ಕೇಳಿ</span><button onclick="speakByIndex(${i})">▶️ Play</button><button onclick="speechSynthesis.cancel()">⏹️ Stop</button></div><div class="actions"><button class="${p.liked?'liked':''}" onclick="likePost(${i})">❤️ ಲೈಕ್ • ${p.likes||0}</button><button onclick="document.getElementById('cmt-${i}').focus()">💬 ಕಾಮೆಂಟ್ • ${(p.comments||[]).length}</button><button class="del" onclick="deletePost(${i})">🗑️ ಡಿಲೀಟ್</button></div><div class="comments">${comments}<input id="cmt-${i}" placeholder="ಕಾಮೆಂಟ್ ಬರೆಯಿರಿ..." onkeydown="if(event.key==='Enter')addComment(${i},this)"></div><div class="date">📅 ${escapeHTML(p.date||'')}</div></div>`;
+  });
+  target.innerHTML=h;
+}
+function speakByIndex(i){speak(posts[i]?.text||'');}
+function render(){
+  renderPostList('posts',posts.map((p,i)=>({p,i})),'ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಮೊದಲ ಬರಹ ಬರೆಯಿರಿ');
+  if(currentCategory){
+    const selected=posts.map((p,i)=>({p,i})).filter(x=>x.p.category===currentCategory);
+    renderPostList('categoryPosts',selected,'ಈ ವಿಭಾಗದ ಮೊದಲ ಬರಹವನ್ನು ಮೇಲಿನ ಜಾಗದಲ್ಲಿ ಬರೆಯಿರಿ');
+  }
+}
+function likePost(i){posts[i].liked=!posts[i].liked;posts[i].likes+=posts[i].liked?1:-1;save();render();}
+function addComment(i,el){if(!el.value.trim())return;let n=prompt('ನಿಮ್ಮ ಹೆಸರು?')||'ಅತಿಥಿ';posts[i].comments.push({n:n,t:el.value});el.value='';save();render();}
+
+function addPost(){
+  if(!currentCategory) return alert('ಮೊದಲು ಒಂದು ವಿಭಾಗ ಆಯ್ಕೆಮಾಡಿ');
+  let name=document.getElementById('pName').value||'ಅತಿಥಿ';
+  let t=document.getElementById('pTitle').value;
+  let tx=document.getElementById('pText').value;
+  if(!tx && !tempPhoto) return alert('ಬರಹ ಅಥವಾ ಫೋಟೋ ಹಾಕಿ');
+  posts.unshift({category:currentCategory,title:t||currentCategory,name:name,text:tx,img:tempPhoto,likes:0,comments:[],liked:false,date:new Date().toLocaleDateString('kn-IN')});
+  tempPhoto='';
+  document.getElementById('pName').value='';
+  document.getElementById('pTitle').value='';
+  document.getElementById('pText').value='';
+  document.getElementById('pFile').value='';
+  document.getElementById('previewImg').style.display='none';
+  save();render();
+  document.getElementById('newbox').style.display='none';
+  alert('ಪೋಸ್ಟ್ ಆಯ್ತು ✅');
+}
+function deletePost(i){if(!isAdmin){unlockAdmin();if(!isAdmin) return;}if(confirm('ಡಿಲೀಟ್ ಮಾಡಬೇಕಾ?')){posts.splice(i,1);save();render();}}
+render();
+</script>
+</body>
+</html>
