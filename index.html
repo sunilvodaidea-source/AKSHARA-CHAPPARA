@@ -13,64 +13,38 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#FFF8D
 .kannada-bg span:nth-child(1){left:5%;top:15%;font-size:90px}
 .kannada-bg span:nth-child(2){left:85%;top:10%;font-size:70px;animation-delay:1s;color:rgba(227,30,36,0.08)}
 .kannada-bg span:nth-child(3){left:10%;top:65%;font-size:80px;animation-delay:2s}
-.kannada-bg span:nth-child(4){left:80%;top:60%;font-size:100px;animation-delay:0.5s;color:rgba(227,30,36,0.07)}
+.kannada-bg span:nth-child(4){left:80%;top:60%;font-size:100px;animation-delay:.5s;color:rgba(227,30,36,0.07)}
 .kannada-bg span:nth-child(5){left:45%;top:20%;font-size:60px;animation-delay:1.5s}
 .kannada-bg span:nth-child(6){left:50%;top:75%;font-size:75px;animation-delay:2.5s}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
-
-.fixed-top{flex-shrink:0;position:relative;z-index:10;background:linear-gradient(90deg,#0A3D1A,#0E5A26);color:#fff;box-shadow:0 4px 15px rgba(0,0,0,0.2);border-bottom:4px solid #FFC107}
-.key-btn{position:absolute;top:10px;right:10px;z-index:20;background:#FFD700;color:#0A3D1A;border:2px solid #fff;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:800;font-size:14px}
+.fixed-top{flex-shrink:0;position:relative;z-index:10;background:linear-gradient(90deg,#0A3D1A,#0E5A26);color:#fff;box-shadow:0 4px 15px rgba(0,0,0,.2);border-bottom:4px solid #FFC107}
+.key-btn{position:absolute;top:10px;right:10px;z-index:20;background:#FFD700;color:#0A3D1A;border:2px solid #fff;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:800;font-size:13px}
 .key-btn.admin-on{background:#E31E24;color:#fff}
-
-.top{
-max-width:900px;
-margin:auto;
-padding:14px 20px 10px;
-display:flex;
-align-items:center;
-justify-content:flex-start;
-gap:15px;
-}
+.top{max-width:900px;margin:auto;padding:14px 20px 10px;display:flex;align-items:center;justify-content:flex-start;gap:15px}
 .top h1{font-size:26px;font-weight:800;color:#FFD700}
-.site-logo{
-width:clamp(72px,11vw,100px);
-height:clamp(72px,11vw,100px);
-object-fit:contain;
-background:#fff;
-border:3px solid #FFC107;
-border-radius:12px;
-padding:4px;
-flex-shrink:0;
-display:block;
-}
-.top .right{text-align:center}
-.top .right p{font-size:14px;margin-bottom:4px;color:#FFD700;font-weight:700}
-.top .right img{width:150px;height:85px;object-fit:contain;background:#fff;border:3px solid #FFC107;border-radius:10px;padding:4px}
-
+.site-logo{width:clamp(72px,11vw,100px);height:clamp(72px,11vw,100px);object-fit:contain;background:#fff;border:3px solid #FFC107;border-radius:12px;padding:4px;flex-shrink:0;display:block}
 .editor{max-width:900px;margin:auto;padding:2px 20px 10px;display:flex;gap:20px}
 .editor .left b{font-size:14px;display:block;color:#FFE082}
 .editor .left span{font-size:13px;color:#fff}
 .editor .left a{font-size:11px;color:#FFD700;text-decoration:none;display:block;margin-top:4px;font-weight:700}
-.editor .left img{width:65px;height:65px;object-fit:contain;border-radius:50%;margin-top:8px;border:3px solid #FFC107;background:#fff}
-
 .scroll-area{flex:1;overflow-y:auto;padding:0 12px 15px;scroll-behavior:smooth;position:relative;z-index:1}
 .wrap{max-width:650px;margin:auto;padding:12px 5px 20px}
 .empty{text-align:center;padding:60px 20px;color:#6D4C00}
 .empty b{font-size:22px;color:#0A3D1A;display:block;margin-bottom:8px}
-.post{background:#FFFEF5;border:2px solid #FFC107;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.post{background:#FFFEF5;border:2px solid #FFC107;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .post h3{font-size:19px;color:#0A3D1A;margin-bottom:10px;border-left:4px solid #E31E24;padding-left:8px}
 .post img.post-img{width:100%;max-height:350px;object-fit:cover;border-radius:10px;margin:10px 0;border:2px solid #FFE082}
-.post p{font-size:17px;line-height:1.9;white-space:pre-line}
+.post p{font-size:17px;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
 .post .date{font-size:12px;color:#888;margin-top:12px}
-.actions{display:flex;gap:8px;margin-top:14px}
-.actions button{flex:1;border:1px solid #FFC107;background:#FFF8D6;padding:10px;border-radius:10px;cursor:pointer;font-weight:700;font-size:15px}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.actions button{flex:1;min-width:100px;border:1px solid #FFC107;background:#FFF8D6;padding:10px;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px}
 .actions button.liked{background:#FFE0E0;color:#E31E24;border-color:#E31E24}
 .actions button.del{background:#FFF0F0;color:#E31E24}
 .audio-box{background:linear-gradient(90deg,#FFF3CD,#FFE082);padding:9px;border-radius:10px;margin-top:12px;display:flex;gap:8px;align-items:center;border:1px solid #FFC107}
 .audio-box button{background:#0A3D1A;color:#fff;border:0;padding:7px 11px;border-radius:6px;cursor:pointer}
 .comments{margin-top:12px;border-top:1px dashed #FFC107;padding-top:10px}
+.cmt{font-size:14px;padding:5px 0;overflow-wrap:anywhere}
 .comments input{width:100%;padding:10px;border:1px solid #FFC107;border-radius:8px;margin-top:8px;background:#FFFEF5}
-
 .bottom-bar{flex-shrink:0;position:relative;z-index:10;background:linear-gradient(90deg,#0A3D1A,#E31E24);padding:12px}
 .bottom-bar .inner{max-width:650px;margin:auto}
 .addbtn{background:#FFD700;color:#0A3D1A;width:100%;border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer}
@@ -79,7 +53,6 @@ display:block;
 .newbox .filelabel{display:block;background:#FFF8D6;padding:14px;border-radius:8px;text-align:center;cursor:pointer;font-weight:700;margin:7px 0;border:1px dashed #0A3D1A;font-size:16px}
 .newbox button.postbtn{background:#E31E24;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:800;width:100%;cursor:pointer;margin-top:8px}
 #previewImg{width:100%;max-height:250px;object-fit:cover;border-radius:8px;display:none;margin-top:8px}
-
 .category-list{display:flex;flex-direction:column;gap:12px;margin:6px 0 20px}
 .category-card{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:#FFFEF5;border:2px solid #FFC107;border-radius:13px;padding:16px 18px;color:#0A3D1A;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 3px 9px rgba(0,0,0,.07);transition:transform .15s,background .15s}
 .category-card:active{transform:scale(.99);background:#FFF3CD}
@@ -89,270 +62,273 @@ display:block;
 .backbtn{background:#0A3D1A;color:#fff;border:0;border-radius:8px;padding:9px 13px;font-weight:700;cursor:pointer}
 .home-intro{text-align:center;color:#6D4C00;padding:12px 8px 16px;font-weight:700}
 #categoryView{display:none}
-
-/* ಪೂರ್ಣ ಅಗಲದ ಕೆಳಭಾಗದ ಹಸಿರು ಪಟ್ಟಿ ಮತ್ತು ಕೆಂಪು ಗೆರೆ */
-footer{
-width:100vw;
-margin:28px 0 0 calc(50% - 50vw);
-padding:15px 12px 12px;
-text-align:center;
-background:linear-gradient(90deg,#0A3D1A,#0E5A26);
-color:#FFD700;
-font-size:12px;
-font-weight:700;
-border-bottom:5px solid #E31E24;
-box-shadow:0 -3px 12px rgba(0,0,0,.10);
-}
+.status-note{text-align:center;font-size:12px;color:#fff3cd;padding:0 10px 8px}
+footer{width:100vw;margin:28px 0 0 calc(50% - 50vw);padding:15px 12px 12px;text-align:center;background:linear-gradient(90deg,#0A3D1A,#0E5A26);color:#FFD700;font-size:12px;font-weight:700;border-bottom:5px solid #E31E24;box-shadow:0 -3px 12px rgba(0,0,0,.10)}
 footer .footer-title{display:block;color:#FFD700;font-size:15px}
 footer .footer-copy{display:block;margin-top:5px;color:#FFF3CD}
 footer .footer-designed{display:block;margin-top:7px;color:#FFD700;font-size:14px;font-weight:900;letter-spacing:.2px}
-
-@media(max-width:600px){
-.category-card{font-size:15px;padding:14px}
-.category-heading h2{font-size:18px}
-.top{padding:10px 12px;gap:10px}
-.site-logo{width:68px;height:68px;margin-right:0}
-.top h1{font-size:20px}
-.top>div:last-child div{font-size:12px!important}
-.editor{padding:2px 12px 10px;gap:10px}
-.editor .left b{font-size:12px}
-.editor .left span{font-size:11px}
-.editor>div:last-child{font-size:11px!important}
-}
+@media(max-width:600px){.category-card{font-size:15px;padding:14px}.category-heading h2{font-size:18px}.top{padding:10px 12px;gap:10px}.site-logo{width:68px;height:68px}.top h1{font-size:20px}.editor{padding:2px 12px 10px;gap:10px}.editor .left b{font-size:12px}.editor .left span{font-size:11px}.editor>div:last-child{font-size:11px!important}.key-btn{top:7px;right:7px;padding:6px 9px;font-size:11px}.top{padding-right:82px}}
 </style>
 </head>
 <body>
-
 <div class="kannada-bg"><span>ಅ</span><span>ಆ</span><span>ಕ</span><span>ಖ</span><span>ಇ</span><span>ಗ</span></div>
-
 <div class="fixed-top">
-<button class="key-btn" id="keyBtn" onclick="unlockAdmin()">🔑 Key</button>
+<button class="key-btn" id="keyBtn" onclick="adminLogin()">🔑 Admin Login</button>
 <div class="top">
-    <img src="logo.jpg" class="site-logo" alt="ಅಕ್ಷರ ಚಪ್ಪರ ಲೋಗೋ">
-    <div>
-        <h1>✦ ಅಕ್ಷರ ಚಪ್ಪರ ✦</h1>
-        <div style="color:#FFD700;font-size:14px;font-weight:700;">
-            ಕನ್ನಡ • ಸಾಹಿತ್ಯ • ಸಂಸ್ಕೃತಿ
-        </div>
-    </div>
+<img src="logo.jpg" class="site-logo" alt="ಅಕ್ಷರ ಚಪ್ಪರ ಲೋಗೋ">
+<div><h1>✦ ಅಕ್ಷರ ಚಪ್ಪರ ✦</h1><div style="color:#FFD700;font-size:14px;font-weight:700">ಕನ್ನಡ • ಸಾಹಿತ್ಯ • ಸಂಸ್ಕೃತಿ</div></div>
 </div>
-
 <div class="editor">
-  <div class="left">
-    <b>ವೆಬ್ ಪೇಜ್ ಸಂಪಾದಕರು :</b>
-    <span>ಮಧುಶ್ರೀ ಎ.ಪಿ.</span>
-    <a href="mailto:aksharachappara21@gmail.com">aksharachappara21@gmail.com</a>
-  </div>
-  <div style="flex:1;text-align:right;color:#FFD700;font-size:13px;line-height:1.8">
-    ಕನ್ನಡ • ಸಾಹಿತ್ಯ • ಸಂಸ್ಕೃತಿ<br>ಕ್ಷಣ ಕ್ಷಣವೂ ಸಾಹಿತ್ಯ ಸಂಭ್ರಮ
-  </div>
+<div class="left"><b>ವೆಬ್ ಪೇಜ್ ಸಂಪಾದಕರು :</b><span>ಮಧುಶ್ರೀ ಎ.ಪಿ.</span><a href="mailto:aksharachappara21@gmail.com">aksharachappara21@gmail.com</a></div>
+<div style="flex:1;text-align:right;color:#FFD700;font-size:13px;line-height:1.8">ಕನ್ನಡ • ಸಾಹಿತ್ಯ • ಸಂಸ್ಕೃತಿ<br>ಕ್ಷಣ ಕ್ಷಣವೂ ಸಾಹಿತ್ಯ ಸಂಭ್ರಮ</div>
 </div>
+<div class="status-note" id="statusNote">ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ...</div>
 </div>
 
-<div class="scroll-area">
-<div class="wrap">
+<div class="scroll-area"><div class="wrap">
 <div id="homeView">
-  <div class="home-intro">✦ ಕನ್ನಡ • ಸಾಹಿತ್ಯ • ಸಂಸ್ಕೃತಿ ✦<br>ನಿಮಗೆ ಬೇಕಾದ ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ</div>
-  <div class="category-list">
-    <button class="category-card" onclick="openCategory('ಕನ್ನಡ ಪುಸ್ತಕಗಳು ಗಾಲಿಗಳ ಮೇಲೆ')">ಕನ್ನಡ ಪುಸ್ತಕಗಳು ಗಾಲಿಗಳ ಮೇಲೆ <span>✍️</span></button>
-    <button class="category-card" onclick="openCategory('ಚಿಣ್ಣರ ಚಪ್ಪರ')">ಚಿಣ್ಣರ ಚಪ್ಪರ <span>✍️</span></button>
-    <button class="category-card" onclick="openCategory('ಅಕ್ಷರೋತ್ಸವ')">ಅಕ್ಷರೋತ್ಸವ <span>✍️</span></button>
-    <button class="category-card" onclick="openCategory('ಆವರ್ತನ')">ಆವರ್ತನ <span>✍️</span></button>
-    <button class="category-card" onclick="openCategory('ಅಕ್ಷರ ಚಪ್ಪರ ಮುದ್ರಣ ಮತ್ತು ಪ್ರಕಾಶನ')">ಅಕ್ಷರ ಚಪ್ಪರ ಮುದ್ರಣ ಮತ್ತು ಪ್ರಕಾಶನ <span>✍️</span></button>
-    <button class="category-card" onclick="openCategory('ಕಾಲೇಜಿನಲ್ಲಿ ಕನ್ನಡ')">ಕಾಲೇಜಿನಲ್ಲಿ ಕನ್ನಡ <span>✍️</span></button>
-    <button class="category-card" onclick="openCategory('ಶಾಲೆಯಲ್ಲಿ ಕನ್ನಡ')">ಶಾಲೆಯಲ್ಲಿ ಕನ್ನಡ <span>✍️</span></button>
-  </div>
-  <div id="posts"></div>
+<div class="home-intro">✦ ಕನ್ನಡ • ಸಾಹಿತ್ಯ • ಸಂಸ್ಕೃತಿ ✦<br>ನಿಮಗೆ ಬೇಕಾದ ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ</div>
+<div class="category-list">
+<button class="category-card" onclick="openCategory('ಕನ್ನಡ ಪುಸ್ತಕಗಳು ಗಾಲಿಗಳ ಮೇಲೆ')">ಕನ್ನಡ ಪುಸ್ತಕಗಳು ಗಾಲಿಗಳ ಮೇಲೆ <span>✍️</span></button>
+<button class="category-card" onclick="openCategory('ಚಿಣ್ಣರ ಚಪ್ಪರ')">ಚಿಣ್ಣರ ಚಪ್ಪರ <span>✍️</span></button>
+<button class="category-card" onclick="openCategory('ಅಕ್ಷರೋತ್ಸವ')">ಅಕ್ಷರೋತ್ಸವ <span>✍️</span></button>
+<button class="category-card" onclick="openCategory('ಆವರ್ತನ')">ಆವರ್ತನ <span>✍️</span></button>
+<button class="category-card" onclick="openCategory('ಅಕ್ಷರ ಚಪ್ಪರ ಮುದ್ರಣ ಮತ್ತು ಪ್ರಕಾಶನ')">ಅಕ್ಷರ ಚಪ್ಪರ ಮುದ್ರಣ ಮತ್ತು ಪ್ರಕಾಶನ <span>✍️</span></button>
+<button class="category-card" onclick="openCategory('ಕಾಲೇಜಿನಲ್ಲಿ ಕನ್ನಡ')">ಕಾಲೇಜಿನಲ್ಲಿ ಕನ್ನಡ <span>✍️</span></button>
+<button class="category-card" onclick="openCategory('ಶಾಲೆಯಲ್ಲಿ ಕನ್ನಡ')">ಶಾಲೆಯಲ್ಲಿ ಕನ್ನಡ <span>✍️</span></button>
+</div><div id="posts"></div>
 </div>
-
 <div id="categoryView">
-  <div class="category-heading">
-    <button class="backbtn" onclick="goHome()">← ಹಿಂದಕ್ಕೆ</button>
-    <h2 id="categoryTitle" style="margin-top:12px"></h2>
-    <div style="color:#6D4C00;font-size:13px">ಈ ವಿಭಾಗದಲ್ಲಿ ನಿಮ್ಮ ಬರಹವನ್ನು ಇಲ್ಲಿ ಸೇರಿಸಿ</div>
-  </div>
-  <div class="newbox" id="newbox">
-    <h3>➕ ಹೊಸ ಬರಹ ✍️</h3>
-    <input id="pName" placeholder="ನಿಮ್ಮ ಹೆಸರು">
-    <input id="pTitle" placeholder="ಬರಹದ ಶೀರ್ಷಿಕೆ">
-    <textarea id="pText" rows="4" placeholder="ನಿಮ್ಮ ಬರಹವನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..."></textarea>
-    <label class="filelabel">📷 ಫೋಟೋ ಅಪ್ಲೋಡ್ <input type="file" id="pFile" accept="image/*" style="display:none" onchange="previewPhoto(this)"></label>
-    <img id="previewImg" alt="ಆಯ್ಕೆ ಮಾಡಿದ ಫೋಟೋ">
-    <button class="postbtn" onclick="addPost()">ಪೋಸ್ಟ್ ಮಾಡಿ ✅</button>
-  </div>
-  <div id="categoryPosts"></div>
+<div class="category-heading"><button class="backbtn" onclick="goHome()">← ಹಿಂದಕ್ಕೆ</button><h2 id="categoryTitle" style="margin-top:12px"></h2><div style="color:#6D4C00;font-size:13px">ಈ ವಿಭಾಗದಲ್ಲಿ ನಿಮ್ಮ ಬರಹವನ್ನು ಇಲ್ಲಿ ಸೇರಿಸಿ</div></div>
+<div class="newbox" id="newbox">
+<h3>➕ ಹೊಸ ಬರಹ ✍️</h3>
+<input id="pName" maxlength="60" placeholder="ನಿಮ್ಮ ಹೆಸರು">
+<input id="pTitle" maxlength="120" placeholder="ಬರಹದ ಶೀರ್ಷಿಕೆ">
+<textarea id="pText" rows="4" maxlength="12000" placeholder="ನಿಮ್ಮ ಬರಹವನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..."></textarea>
+<label class="filelabel">📷 ಫೋಟೋ ಅಪ್ಲೋಡ್ (ಶೀಘ್ರದಲ್ಲೇ) <input type="file" id="pFile" accept="image/*" style="display:none" disabled></label>
+<button class="postbtn" onclick="addPost()">ಪೋಸ್ಟ್ ಮಾಡಿ ✅</button>
+</div><div id="categoryPosts"></div>
 </div>
+<footer><span class="footer-title">✦ ಅಕ್ಷರ ಚಪ್ಪರ ✦</span><span class="footer-copy">© 2026 ಅಕ್ಷರ ಚಪ್ಪರ</span><span class="footer-designed">Designed By : ಚಿನ್ವತ</span></footer>
+</div></div>
+<div class="bottom-bar" id="bottomBar" style="display:none"><div class="inner"><button class="addbtn" onclick="toggleAdd()">+ ಇಲ್ಲಿ ಬರೆಯಿರಿ ✍️</button></div></div>
 
-<footer>
-  <span class="footer-title">✦ ಅಕ್ಷರ ಚಪ್ಪರ ✦</span>
-  <span class="footer-copy">© 2026 ಅಕ್ಷರ ಚಪ್ಪರ</span>
-  <span class="footer-designed">Designed By : ಚಿನ್ವತ</span>
-</footer>
-</div>
-</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, deleteDoc, getDocs, onSnapshot, query, orderBy, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-<div class="bottom-bar" id="bottomBar" style="display:none">
-  <div class="inner"><button class="addbtn" onclick="toggleAdd()">+ ಇಲ್ಲಿ ಬರೆಯಿರಿ ✍️</button></div>
-</div>
+const firebaseConfig = {
+  apiKey: "AIzaSyAzIH73sfUAWbYUKngmsm7zRZPPdX7oLEI",
+  authDomain: "akshara-chappara.firebaseapp.com",
+  projectId: "akshara-chappara",
+  storageBucket: "akshara-chappara.firebasestorage.app",
+  messagingSenderId: "33039261207",
+  appId: "1:33039261207:web:8f3b7e0435c4089b748652",
+  measurementId: "G-TY6FBFGZV0"
+};
+const ADMIN_EMAIL = "susmitabelgavi@gmail.com";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const postsCol = collection(db,"posts");
+let currentUser = null;
+let isAdmin = false;
+let currentCategory = "";
+let posts = [];
+let unsubscribePosts = null;
+let authReadyResolve;
+const authReady = new Promise(resolve => authReadyResolve = resolve);
 
-<script>
-let ADMIN_KEY="chinvata123";
-let isAdmin=false;
-let tempPhoto="";
-let posts=JSON.parse(localStorage.getItem('akshara_posts_clean')||'[]');
+function setStatus(message){ document.getElementById("statusNote").textContent = message; }
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function speak(text){const u=new SpeechSynthesisUtterance(text);u.lang="kn-IN";speechSynthesis.cancel();speechSynthesis.speak(u);}
+window.speakById = id => {const p=posts.find(x=>x.id===id);if(p)speak(p.text||"");};
+window.stopSpeech = () => speechSynthesis.cancel();
 
-function save(){localStorage.setItem('akshara_posts_clean',JSON.stringify(posts));}
-function speak(t){
-  let u=new SpeechSynthesisUtterance(t);
-  u.lang='kn-IN';
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
+function startPostsListener(){
+  if(unsubscribePosts) unsubscribePosts();
+  const q = query(postsCol,orderBy("createdAt","desc"));
+  unsubscribePosts = onSnapshot(q, snapshot=>{
+    posts = snapshot.docs.map(d=>({id:d.id,...d.data()}));
+    render();
+    setStatus(isAdmin ? "✅ Admin ಆಗಿ ಸಂಪರ್ಕಿಸಲಾಗಿದೆ" : "✅ ಅಕ್ಷರ ಚಪ್ಪರ ಸಂಪರ್ಕವಾಗಿದೆ");
+  }, error=>{
+    console.error(error);
+    setStatus("ಡೇಟಾ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. Firestore Rules ಪರಿಶೀಲಿಸಿ.");
+  });
 }
-function unlockAdmin(){
-  if(isAdmin){alert('ಈಗಾಗಲೇ Admin ಆಗಿದೆ ✅');return;}
-  let k=prompt('Admin Key ಹಾಕಿ :');
-  if(k===ADMIN_KEY){
-    isAdmin=true;
-    let b=document.getElementById('keyBtn');
-    b.innerText='✅ Admin';
-    b.classList.add('admin-on');
-    alert('Admin Login ಆಯ್ತು ✅');
-  }else if(k!==null){alert('ತಪ್ಪು Key ❌');}
-}
-
-let currentCategory='';
-function openCategory(name){
-  currentCategory=name;
-  document.getElementById('homeView').style.display='none';
-  document.getElementById('categoryView').style.display='block';
-  document.getElementById('bottomBar').style.display='block';
-  document.getElementById('categoryTitle').textContent=name;
-  document.getElementById('newbox').style.display='block';
-  document.getElementById('newbox').scrollIntoView({behavior:'smooth',block:'start'});
-  render();
-}
-function goHome(){
-  currentCategory='';
-  document.getElementById('categoryView').style.display='none';
-  document.getElementById('homeView').style.display='block';
-  document.getElementById('bottomBar').style.display='none';
-  document.getElementById('newbox').style.display='none';
-  render();
-}
-function toggleAdd(){
-  let b=document.getElementById('newbox');
-  b.style.display=b.style.display==='block'?'none':'block';
-  if(b.style.display==='block') b.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function previewPhoto(input){
-  if(input.files && input.files[0]){
-    let r=new FileReader();
-    r.onload=function(e){
-      tempPhoto=e.target.result;
-      let im=document.getElementById('previewImg');
-      im.src=tempPhoto;
-      im.style.display='block';
-    };
-    r.readAsDataURL(input.files[0]);
+onAuthStateChanged(auth, async user=>{
+  currentUser = user;
+  isAdmin = !!(user && user.email === ADMIN_EMAIL && user.emailVerified);
+  if(!user){
+    try{await signInAnonymously(auth);}
+    catch(e){console.error(e);setStatus("ಅತಿಥಿ ಪ್ರವೇಶ ವಿಫಲ: "+e.message);}
+  }else{
+    startPostsListener();
   }
+  updateAdminButton();
+  authReadyResolve();
+});
+function updateAdminButton(){
+  const b=document.getElementById("keyBtn");
+  if(isAdmin){b.textContent="✅ Admin";b.classList.add("admin-on");}
+  else{b.textContent="🔑 Admin Login";b.classList.remove("admin-on");}
 }
-function escapeHTML(value){
-  return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+window.adminLogin = async function(){
+  if(isAdmin){
+    if(confirm("Admin ಖಾತೆಯಿಂದ ಹೊರಬರಬೇಕೇ?")){
+      try{await signOut(auth);}catch(e){alert("Logout ಆಗಲಿಲ್ಲ: "+e.message);}
+    }
+    return;
+  }
+  try{
+    const provider=new GoogleAuthProvider();
+    provider.setCustomParameters({login_hint:ADMIN_EMAIL});
+    const result=await signInWithPopup(auth,provider);
+    if(result.user.email!==ADMIN_EMAIL || !result.user.emailVerified){
+      await signOut(auth);
+      await signInAnonymously(auth);
+      alert("ಈ Google ಖಾತೆಗೆ Admin ಅನುಮತಿ ಇಲ್ಲ.");
+    }else{
+      alert("Admin Login ಯಶಸ್ವಿಯಾಗಿದೆ.");
+    }
+  }catch(e){console.error(e);alert("Google Login ಆಗಲಿಲ್ಲ: "+e.message);}
+};
+
+window.openCategory = function(name){
+  currentCategory=name;
+  document.getElementById("homeView").style.display="none";
+  document.getElementById("categoryView").style.display="block";
+  document.getElementById("bottomBar").style.display="block";
+  document.getElementById("categoryTitle").textContent=name;
+  document.getElementById("newbox").style.display="block";
+  document.getElementById("newbox").scrollIntoView({behavior:"smooth",block:"start"});
+  render();
+};
+window.goHome = function(){
+  currentCategory="";
+  document.getElementById("categoryView").style.display="none";
+  document.getElementById("homeView").style.display="block";
+  document.getElementById("bottomBar").style.display="none";
+  document.getElementById("newbox").style.display="none";
+  render();
+};
+window.toggleAdd = function(){
+  const b=document.getElementById("newbox");
+  b.style.display=b.style.display==="block"?"none":"block";
+  if(b.style.display==="block")b.scrollIntoView({behavior:"smooth",block:"start"});
+};
+
+async function getPostExtras(postId){
+  const [likesSnap,commentsSnap] = await Promise.all([
+    getDocs(collection(db,"posts",postId,"likes")),
+    getDocs(query(collection(db,"posts",postId,"comments"),orderBy("createdAt","asc")))
+  ]);
+  return {
+    likes: likesSnap.size,
+    liked: !!(currentUser && likesSnap.docs.some(d=>d.id===currentUser.uid)),
+    comments: commentsSnap.docs.map(d=>d.data())
+  };
 }
 function renderPostList(targetId,list,emptyText){
   const target=document.getElementById(targetId);
-  if(!list.length){
-    target.innerHTML=`<div class="empty"><b>✍️ ಇನ್ನೂ ಯಾವ ಬರಹ ಇಲ್ಲ</b>${emptyText}</div>`;
-    return;
-  }
-  let h='';
-  list.forEach(({p,i})=>{
-    const safeTitle=escapeHTML(p.title||'ಅಕ್ಷರ ಚಪ್ಪರ');
-    const safeName=escapeHTML(p.name||'ಅತಿಥಿ');
-    const safeText=escapeHTML(p.text||'');
-    const safeImg=p.img?`<img class="post-img" src="${p.img}" alt="ಬರಹದ ಚಿತ್ರ">`:'';
-    const comments=(p.comments||[]).map(c=>`<div class="cmt"><b>${escapeHTML(c.n)}:</b> ${escapeHTML(c.t)}</div>`).join('');
-    h+=`<div class="post">
-      <h3>${safeTitle}</h3>
-      <div style="font-size:13px;color:#666;margin-bottom:8px">✍️ ${safeName}</div>
-      ${safeImg}
-      <p>${safeText}</p>
-      <div class="audio-box">🔊 <span style="flex:1;font-size:13px">ಆಡಿಯೋ ಕೇಳಿ</span>
-        <button onclick="speakByIndex(${i})">▶️ Play</button>
-        <button onclick="speechSynthesis.cancel()">⏹️ Stop</button>
-      </div>
-      <div class="actions">
-        <button class="${p.liked?'liked':''}" onclick="likePost(${i})">❤️ ಲೈಕ್ • ${p.likes||0}</button>
-        <button onclick="document.getElementById('cmt-${i}').focus()">💬 ಕಾಮೆಂಟ್ • ${(p.comments||[]).length}</button>
-        <button class="del" onclick="deletePost(${i})">🗑️ ಡಿಲೀಟ್</button>
-      </div>
-      <div class="comments">${comments}
-        <input id="cmt-${i}" placeholder="ಕಾಮೆಂಟ್ ಬರೆಯಿರಿ..." onkeydown="if(event.key==='Enter')addComment(${i},this)">
-      </div>
-      <div class="date">📅 ${escapeHTML(p.date||'')}</div>
-    </div>`;
-  });
-  target.innerHTML=h;
+  if(!list.length){target.innerHTML=`<div class="empty"><b>✍️ ಇನ್ನೂ ಯಾವ ಬರಹ ಇಲ್ಲ</b>${emptyText}</div>`;return;}
+  target.innerHTML=list.map(p=>`<div class="post" id="post-${p.id}">
+    <h3>${escapeHTML(p.title||"ಅಕ್ಷರ ಚಪ್ಪರ")}</h3>
+    <div style="font-size:13px;color:#666;margin-bottom:8px">✍️ ${escapeHTML(p.name||"ಅತಿಥಿ")}</div>
+    <p>${escapeHTML(p.text||"")}</p>
+    <div class="audio-box">🔊 <span style="flex:1;font-size:13px">ಆಡಿಯೋ ಕೇಳಿ</span><button onclick="speakById('${p.id}')">▶️ Play</button><button onclick="stopSpeech()">⏹️ Stop</button></div>
+    <div class="actions">
+      <button id="like-${p.id}" onclick="toggleLike('${p.id}')">❤️ ಲೈಕ್</button>
+      <button onclick="focusComment('${p.id}')">💬 ಕಾಮೆಂಟ್</button>
+      ${isAdmin?`<button class="del" onclick="deletePost('${p.id}')">🗑️ ಡಿಲೀಟ್</button>`:""}
+    </div>
+    <div class="comments"><div id="comments-${p.id}">ಕಾಮೆಂಟ್‌ಗಳನ್ನು ಪಡೆಯಲಾಗುತ್ತಿದೆ...</div>
+    <input id="cmt-${p.id}" maxlength="1000" placeholder="ಕಾಮೆಂಟ್ ಬರೆಯಿರಿ..." onkeydown="if(event.key==='Enter')addComment('${p.id}')"></div>
+    <div class="date">📅 ${escapeHTML(p.date||"")}</div>
+  </div>`).join("");
+  list.forEach(p=>loadPostExtras(p.id));
 }
-function speakByIndex(i){speak(posts[i]?.text||'');}
+async function loadPostExtras(id){
+  try{
+    const extras=await getPostExtras(id);
+    const likeBtn=document.getElementById("like-"+id);
+    const commentsBox=document.getElementById("comments-"+id);
+    if(likeBtn){likeBtn.textContent=`❤️ ಲೈಕ್ • ${extras.likes}`;likeBtn.classList.toggle("liked",extras.liked);}
+    if(commentsBox){
+      commentsBox.innerHTML=extras.comments.length?extras.comments.map(c=>`<div class="cmt"><b>${escapeHTML(c.name||"ಅತಿಥಿ")}:</b> ${escapeHTML(c.text||"")}</div>`).join(""):"";
+    }
+  }catch(e){console.error("Post extras:",e);}
+}
 function render(){
-  renderPostList('posts',posts.map((p,i)=>({p,i})),'ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಮೊದಲ ಬರಹ ಬರೆಯಿರಿ');
+  renderPostList("posts",posts,"ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಮೊದಲ ಬರಹ ಬರೆಯಿರಿ");
   if(currentCategory){
-    const selected=posts.map((p,i)=>({p,i})).filter(x=>x.p.category===currentCategory);
-    renderPostList('categoryPosts',selected,'ಈ ವಿಭಾಗದ ಮೊದಲ ಬರಹವನ್ನು ಮೇಲಿನ ಜಾಗದಲ್ಲಿ ಬರೆಯಿರಿ');
+    renderPostList("categoryPosts",posts.filter(p=>p.category===currentCategory),"ಈ ವಿಭಾಗದ ಮೊದಲ ಬರಹವನ್ನು ಮೇಲಿನ ಜಾಗದಲ್ಲಿ ಬರೆಯಿರಿ");
   }
 }
-function likePost(i){
-  posts[i].liked=!posts[i].liked;
-  posts[i].likes+=posts[i].liked?1:-1;
-  save();
-  render();
-}
-function addComment(i,el){
-  if(!el.value.trim())return;
-  let n=prompt('ನಿಮ್ಮ ಹೆಸರು?')||'ಅತಿಥಿ';
-  posts[i].comments.push({n:n,t:el.value});
-  el.value='';
-  save();
-  render();
-}
-function addPost(){
-  if(!currentCategory)return alert('ಮೊದಲು ಒಂದು ವಿಭಾಗ ಆಯ್ಕೆಮಾಡಿ');
-  let name=document.getElementById('pName').value||'ಅತಿಥಿ';
-  let t=document.getElementById('pTitle').value;
-  let tx=document.getElementById('pText').value;
-  if(!tx&&!tempPhoto)return alert('ಬರಹ ಅಥವಾ ಫೋಟೋ ಹಾಕಿ');
-  posts.unshift({
-    category:currentCategory,
-    title:t||currentCategory,
-    name:name,
-    text:tx,
-    img:tempPhoto,
-    likes:0,
-    comments:[],
-    liked:false,
-    date:new Date().toLocaleDateString('kn-IN')
-  });
-  tempPhoto='';
-  document.getElementById('pName').value='';
-  document.getElementById('pTitle').value='';
-  document.getElementById('pText').value='';
-  document.getElementById('pFile').value='';
-  document.getElementById('previewImg').style.display='none';
-  save();
-  render();
-  document.getElementById('newbox').style.display='none';
-  alert('ಪೋಸ್ಟ್ ಆಯ್ತು ✅');
-}
-function deletePost(i){
-  if(!isAdmin){unlockAdmin();if(!isAdmin)return;}
-  if(confirm('ಡಿಲೀಟ್ ಮಾಡಬೇಕಾ?')){
-    posts.splice(i,1);
-    save();
-    render();
-  }
-}
-render();
+window.focusComment = id=>document.getElementById("cmt-"+id)?.focus();
+
+window.addPost = async function(){
+  await authReady;
+  if(!currentUser)return alert("ಸಂಪರ್ಕವಾಗಿಲ್ಲ. ಪುಟವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.");
+  if(!currentCategory)return alert("ಮೊದಲು ಒಂದು ವಿಭಾಗ ಆಯ್ಕೆಮಾಡಿ");
+  const name=document.getElementById("pName").value.trim()||"ಅತಿಥಿ";
+  const title=document.getElementById("pTitle").value.trim()||currentCategory;
+  const text=document.getElementById("pText").value.trim();
+  if(!text)return alert("ದಯವಿಟ್ಟು ಬರಹವನ್ನು ನಮೂದಿಸಿ.");
+  if(text.length>12000)return alert("ಬರಹ 12,000 ಅಕ್ಷರಗಳಿಗಿಂತ ಚಿಕ್ಕದಾಗಿರಲಿ.");
+  try{
+    await addDoc(postsCol,{category:currentCategory,title,name,text,date:new Date().toLocaleDateString("kn-IN"),createdAt:serverTimestamp(),authorUid:currentUser.uid});
+    document.getElementById("pName").value="";
+    document.getElementById("pTitle").value="";
+    document.getElementById("pText").value="";
+    document.getElementById("newbox").style.display="none";
+    alert("ಪೋಸ್ಟ್ ಯಶಸ್ವಿಯಾಗಿ ಪ್ರಕಟವಾಗಿದೆ ✅");
+  }catch(e){console.error(e);alert("ಪೋಸ್ಟ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: "+e.message);}
+};
+
+window.toggleLike = async function(postId){
+  if(!currentUser)return alert("ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
+  try{
+    const likeRef=doc(db,"posts",postId,"likes",currentUser.uid);
+    const snap=await getDocs(collection(db,"posts",postId,"likes"));
+    const already=snap.docs.some(d=>d.id===currentUser.uid);
+    if(already) await deleteDoc(likeRef);
+    else await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js").then(({setDoc})=>setDoc(likeRef,{uid:currentUser.uid,createdAt:serverTimestamp()}));
+    await loadPostExtras(postId);
+  }catch(e){console.error(e);alert("ಲೈಕ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: "+e.message);}
+};
+
+window.addComment = async function(postId){
+  const input=document.getElementById("cmt-"+postId);
+  const text=input.value.trim();
+  if(!text)return;
+  const name=prompt("ನಿಮ್ಮ ಹೆಸರು?")||"ಅತಿಥಿ";
+  try{
+    await addDoc(collection(db,"posts",postId,"comments"),{name:name.slice(0,60),text:text.slice(0,1000),uid:currentUser.uid,createdAt:serverTimestamp()});
+    input.value="";
+    await loadPostExtras(postId);
+  }catch(e){console.error(e);alert("ಕಾಮೆಂಟ್ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: "+e.message);}
+};
+
+window.deletePost = async function(postId){
+  if(!isAdmin)return alert("ಪೋಸ್ಟ್ ಅಳಿಸುವ ಅಧಿಕಾರ Admin‌ಗೆ ಮಾತ್ರ.");
+  if(!confirm("ಈ ಪೋಸ್ಟ್ ಮತ್ತು ಅದರ ಲೈಕ್/ಕಾಮೆಂಟ್‌ಗಳನ್ನು ಅಳಿಸಬೇಕೇ?"))return;
+  try{
+    for(const sub of ["likes","comments"]){
+      const snap=await getDocs(collection(db,"posts",postId,sub));
+      for(let i=0;i<snap.docs.length;i+=400){
+        const batch=writeBatch(db);
+        snap.docs.slice(i,i+400).forEach(d=>batch.delete(d.ref));
+        await batch.commit();
+      }
+    }
+    await deleteDoc(doc(db,"posts",postId));
+    alert("ಪೋಸ್ಟ್ ಅಳಿಸಲಾಗಿದೆ.");
+  }catch(e){console.error(e);alert("ಅಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: "+e.message);}
+};
+
 </script>
 </body>
 </html>
